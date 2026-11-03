@@ -24,6 +24,13 @@ ID Требования | Описание | Ссылка на Issue в GitHub |
 FR-1 | Эндпоинт GET /recommendation/{user_id} | #1 | Done
 FR-3 | Правила RecommendationRuleSet | #2 | Done
 NFR-2 | БД READ_ONLY | #3 | Done
+FR-5 | Эндпоинт POST /rule для создания правил | #6 | Done
+FR-6 | Эндпоинт GET /rule для получения списка | #6 | Done
+FR-7 | Эндпоинт DELETE /rule/{id} | #6 | Done
+NFR-3 | Динамические правила в отдельной БД PostgreSQL | #4 | Done
+NFR-4 | Кеширование запросов (Caffeine) | #8 | Done
+
+
 
 
 
