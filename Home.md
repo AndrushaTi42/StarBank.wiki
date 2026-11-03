@@ -108,5 +108,6 @@ Path Variable:
 
 Приложение доступно на порту 8080.
 
-<img width="1491" height="806" alt="Снимок экрана 2026-11-01 в 22 21 08" src="https://github.com/user-attachments/assets/588a47b4-53b2-4419-a806-33f19aceb658" />
+<img width="1436" height="769" alt="Снимок экрана 2026-11-03 в 21 07 30" src="https://github.com/user-attachments/assets/b4fff1d9-d12a-4704-97c6-68782999886f" />
+
 
