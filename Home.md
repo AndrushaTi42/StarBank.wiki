@@ -29,6 +29,14 @@ FR-6 | Эндпоинт GET /rule для получения списка | #6 | 
 FR-7 | Эндпоинт DELETE /rule/{id} | #6 | Done
 NFR-3 | Динамические правила в отдельной БД PostgreSQL | #4 | Done
 NFR-4 | Кеширование запросов (Caffeine) | #8 | Done
+FR-8 | Команда /recommend в Telegram-боте | #9 | Done
+FR-9 | Сбор статистики и GET /rule/stats | #10 | Done
+FR-10 | Сброс кеша POST /management/clear-caches | #11 | Done
+FR-11 | Информация о сборке GET /management/info | #11 | Done
+NFR-5 | Атомарность счетчиков (защита от race condition) | #10 | Done
+NFR-6 | Удаление статистики при удалении правила | #10 | Done
+
+
 
 
 
@@ -108,6 +116,6 @@ Path Variable:
 
 Приложение доступно на порту 8080.
 
-<img width="1436" height="769" alt="Снимок экрана 2026-11-03 в 21 07 30" src="https://github.com/user-attachments/assets/b4fff1d9-d12a-4704-97c6-68782999886f" />
 
+<img width="1505" height="770" alt="Снимок экрана 2026-11-06 в 20 22 58" src="https://github.com/user-attachments/assets/0522f738-82f1-43a9-aa57-243ed14fd40b" />
 
