@@ -24,17 +24,17 @@ ID Требования | Описание | Ссылка на Issue в GitHub |
 FR-1 | Эндпоинт GET /recommendation/{user_id} | #1 | Done
 FR-3 | Правила RecommendationRuleSet | #2 | Done
 NFR-2 | БД READ_ONLY | #3 | Done
-FR-5 | Эндпоинт POST /rule для создания правил | #6 | Done
-FR-6 | Эндпоинт GET /rule для получения списка | #6 | Done
-FR-7 | Эндпоинт DELETE /rule/{id} | #6 | Done
-NFR-3 | Динамические правила в отдельной БД PostgreSQL | #4 | Done
-NFR-4 | Кеширование запросов (Caffeine) | #8 | Done
-FR-8 | Команда /recommend в Telegram-боте | #9 | Done
-FR-9 | Сбор статистики и GET /rule/stats | #10 | Done
-FR-10 | Сброс кеша POST /management/clear-caches | #11 | Done
-FR-11 | Информация о сборке GET /management/info | #11 | Done
-NFR-5 | Атомарность счетчиков (защита от race condition) | #10 | Done
-NFR-6 | Удаление статистики при удалении правила | #10 | Done
+FR-5 | Эндпоинт POST /rule для создания правил | #9 | Done
+FR-6 | Эндпоинт GET /rule для получения списка | #9 | Done
+FR-7 | Эндпоинт DELETE /rule/{id} | #9 | Done
+NFR-3 | Динамические правила в отдельной БД PostgreSQL | #7 | Done
+NFR-4 | Кеширование запросов (Caffeine) | #11 | Done
+FR-8 | Команда /recommend в Telegram-боте | #12 | Done
+FR-9 | Сбор статистики и GET /rule/stats | #13 | Done
+FR-10 | Сброс кеша POST /management/clear-caches | #14 | Done
+FR-11 | Информация о сборке GET /management/info | #14 | Done
+NFR-5 | Атомарность счетчиков (защита от race condition) | #13 | Done
+NFR-6 | Удаление статистики при удалении правила | #13 | Done
 
 
 
