@@ -1,38 +1,38 @@
-1. Project Summary
+## 1. Project Summary
 
-Это сервис рекомендаций банковских продуктов для банка «Стар». Сервис анализирует историю транзакций пользователя в базе данных (H2) и на основе заданного набора правил предлагает клиенту персонализированные банковские продукты (Invest 500, Top Saving, Простой кредит). Реализован на Spring Boot с использованием JdbcTemplate.
+Это сервис рекомендаций банковских продуктов для банка «Стар». Сервис анализирует историю транзакций пользователя в базе данных (H2) и на основе заданного набора правил предлагает клиенту персонализированные банковские продукты (Invest 500, Top Saving, Простой кредит). Реализован на Spring Boot с использованием `JdbcTemplate`.
 
-2. User Story + NFR/FR
+## 2. User Story + NFR/FR
 
 User Story:
 Как сотрудник банка, я хочу получать список рекомендованных продуктов для конкретного клиента, чтобы предложить ему персонализированные услуги.
 
 Functional Requirements:
-FR-1: Система должна предоставлять эндпоинт GET /recommendation/{user_id}.
+FR-1: Система должна предоставлять эндпоинт `GET /recommendation/{user_id}`.
 FR-2: Система должна возвращать пустой список рекомендаций, если клиент не подходит ни под одно правило.
 FR-3: Система должна выдавать рекомендацию "Invest 500", если у пользователя есть дебетовый продукт, нет инвестиционного, и сумма пополнений накопительных счетов > 1000.
 FR-4: (для Top Saving и Простого кредита аналогично).
 
 Non-Functional Requirements:
 NFR-1: Время ответа API не должно превышать 500 мс.
-NFR-2: База данных должна использоваться в режиме READ_ONLY (только для чтения).
+NFR-2: База данных должна использоваться в режиме `READ_ONLY` (только для чтения).
 
-3. Traceability Matrix
+## 3. Traceability Matrix
 
 ID Требования | Описание | Ссылка на Issue в GitHub | Статус
 -- | -- | -- | --
-FR-1 | Эндпоинт GET /recommendation/{user_id} | #1 | Done
-FR-3 | Правила RecommendationRuleSet | #2 | Done
-NFR-2 | БД READ_ONLY | #3 | Done
-FR-5 | Эндпоинт POST /rule для создания правил | #9 | Done
-FR-6 | Эндпоинт GET /rule для получения списка | #9 | Done
-FR-7 | Эндпоинт DELETE /rule/{id} | #9 | Done
+FR-1 | Эндпоинт `GET /recommendation/{user_id}` | #1 | Done
+FR-3 | Правила `RecommendationRuleSet` | #2 | Done
+NFR-2 | БД `READ_ONLY` | #3 | Done
+FR-5 | Эндпоинт `POST /rule` для создания правил | #9 | Done
+FR-6 | Эндпоинт `GET /rule` для получения списка | #9 | Done
+FR-7 | Эндпоинт `DELETE /rule/{id}` | #9 | Done
 NFR-3 | Динамические правила в отдельной БД PostgreSQL | #7 | Done
 NFR-4 | Кеширование запросов (Caffeine) | #11 | Done
-FR-8 | Команда /recommend в Telegram-боте | #12 | Done
-FR-9 | Сбор статистики и GET /rule/stats | #13 | Done
-FR-10 | Сброс кеша POST /management/clear-caches | #14 | Done
-FR-11 | Информация о сборке GET /management/info | #14 | Done
+FR-8 | Команда `/recommend` в Telegram-боте | #12 | Done
+FR-9 | Сбор статистики и `GET /rule/stats` | #13 | Done
+FR-10 | Сброс кеша `POST /management/clear-caches` | #14 | Done
+FR-11 | Информация о сборке `GET /management/info` | #14 | Done
 NFR-5 | Атомарность счетчиков (защита от race condition) | #13 | Done
 NFR-6 | Удаление статистики при удалении правила | #13 | Done
 
@@ -42,7 +42,7 @@ NFR-6 | Удаление статистики при удалении прави
 
 
 
-4. Component & Activity
+## 4. Component & Activity
 
 Component Diagram:
 <img width="2420" height="900" alt="deepseek_mermaid_20261107_5b57e3" src="https://github.com/user-attachments/assets/6b4ae355-a0f8-4a30-bd21-9a56aca38b21" />
@@ -58,17 +58,17 @@ Use Case Diagram:
 
 
 
-5. Документ REST API
+## 5. Документ REST API
 
 Сервис предоставляет один публичный эндпоинт для получения рекомендаций по банковским продуктам.
 
  Получить рекомендации для пользователя
 Метод: GET
-Путь: /recommendation/{user_id}
+Путь: `/recommendation/{user_id}`
 
 Path Variable:
 
- user_id (UUID) — уникальный идентификатор пользователя.
+ `user_id (UUID)` — уникальный идентификатор пользователя.
 
 
 Успешный ответ (HTTP 200 OK):
@@ -111,21 +111,21 @@ Path Variable:
 
 Живая документация Swagger 
 
-При локальном запуске проекта интерактивная документация доступна по адресу: http://localhost:8080/swagger-ui/index.html
+При локальном запуске проекта интерактивная документация доступна по адресу: `http://localhost:8080/swagger-ui/index.html`
 
 <img width="750" height="820" alt="Снимок экрана 2026-11-01 в 22 10 22" src="https://github.com/user-attachments/assets/5c1749d6-4ed2-4c47-ac19-763bccc42753" />
 
 
-6. Требования по развертыванию
+## 6. Требования по развертыванию
 
 
 Склонировать репозиторий.
 
-Положить файл transaction.mv.db в папку db/ в корне проекта.
+Положить файл `transaction.mv.db` в папку `db/` в корне проекта.
 
-Запустить проект через ./mvnw spring-boot:run.
+Запустить проект через `./mvnw spring-boot:run`.
 
-Приложение доступно на порту 8080.
+Приложение доступно на порту `8080`.
 
 
 <img width="1505" height="770" alt="Снимок экрана 2026-11-06 в 20 22 58" src="https://github.com/user-attachments/assets/0522f738-82f1-43a9-aa57-243ed14fd40b" />
